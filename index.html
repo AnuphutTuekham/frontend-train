@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProjectTracker | Software Project Tracking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div class="mobile-overlay" data-sidebar-overlay></div>
+
+    <aside class="sidebar" data-sidebar>
+      <div class="brand-block">
+        <div>
+          <p class="eyebrow">Software Project Tracking</p>
+          <h1>ProjectTracker</h1>
+        </div>
+        <p class="brand-note">Vanilla HTML, CSS, and JS</p>
+      </div>
+
+      <nav class="side-nav" aria-label="Primary">
+        <button class="nav-link is-active" data-view="overview" type="button">
+          <span class="material-symbols-outlined">dashboard</span>
+          <span>Overview</span>
+        </button>
+        <button class="nav-link" data-view="create" type="button">
+          <span class="material-symbols-outlined">add_circle</span>
+          <span>Create Project</span>
+        </button>
+        <button class="nav-link" data-view="edit" type="button">
+          <span class="material-symbols-outlined">edit_note</span>
+          <span>Edit Project</span>
+        </button>
+        <button class="nav-link" data-view="overview" type="button" data-focus-panel="roadmap">
+          <span class="material-symbols-outlined">timeline</span>
+          <span>Roadmap</span>
+        </button>
+        <button class="nav-link" data-view="overview" type="button" data-focus-panel="activity">
+          <span class="material-symbols-outlined">insights</span>
+          <span>Analytics</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="avatar avatar-accent">AL</div>
+        <div>
+          <p class="footer-title">Academic Lead</p>
+          <p class="footer-subtitle">Faculty of Science</p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="page-frame">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-button mobile-only" type="button" data-sidebar-toggle aria-label="Open menu">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+          <div class="search-shell">
+            <span class="material-symbols-outlined">search</span>
+            <input id="searchInput" type="search" placeholder="Search projects, teams, milestones..." />
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="topbar-tabs">
+            <button class="topbar-tab is-active" type="button" data-view="overview">Overview</button>
+            <button class="topbar-tab" type="button" data-view="create">Create</button>
+            <button class="topbar-tab" type="button" data-view="edit">Edit</button>
+          </div>
+          <button class="icon-button" type="button" aria-label="Notifications">
+            <span class="material-symbols-outlined">notifications</span>
+            <span class="dot"></span>
+          </button>
+          <button class="icon-button" type="button" aria-label="Help">
+            <span class="material-symbols-outlined">help_outline</span>
+          </button>
+          <div class="user-chip">
+            <div class="avatar">PT</div>
+            <div>
+              <p class="user-name">Project Team</p>
+              <p class="user-role">System Admin</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="view is-active" id="overviewView" data-view-panel="overview">
+          <div class="hero-grid">
+            <article class="hero-card hero-card-main">
+              <div class="hero-meta">
+                <span class="pill pill-success">Live Portfolio</span>
+                <span class="mono">PRJ-2026-014</span>
+              </div>
+              <h2>Software project tracking for planning, execution, and delivery.</h2>
+              <p>
+                Track every project from proposal to release with milestones, weekly summaries, team ownership, and health signals in one focused workspace.
+              </p>
+              <div class="hero-actions">
+                <button class="primary-btn" type="button" data-view="create">
+                  <span class="material-symbols-outlined">add</span>
+                  New Project
+                </button>
+                <button class="secondary-btn" type="button" data-view="edit">
+                  <span class="material-symbols-outlined">edit</span>
+                  Review Selected
+                </button>
+              </div>
+            </article>
+
+            <article class="hero-card hero-card-metric">
+              <p class="metric-label">Active Projects</p>
+              <div class="metric-row">
+                <strong>12</strong>
+                <span class="trend up">+3 this month</span>
+              </div>
+              <div class="meter"><span style="width: 72%"></span></div>
+              <p class="metric-note">Most projects are in implementation or QA.</p>
+            </article>
+
+            <article class="hero-card hero-card-metric accent">
+              <p class="metric-label">Overall Health</p>
+              <div class="metric-row">
+                <strong>84%</strong>
+                <span class="trend up">stable</span>
+              </div>
+              <div class="meter light"><span style="width: 84%"></span></div>
+              <p class="metric-note">Risk is low across current releases and weekly reviews.</p>
+            </article>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <span class="material-symbols-outlined">schedule</span>
+              <div>
+                <p class="stat-value">28</p>
+                <p class="stat-label">Milestones tracked</p>
+              </div>
+            </article>
+            <article class="stat-card">
+              <span class="material-symbols-outlined">groups</span>
+              <div>
+                <p class="stat-value">46</p>
+                <p class="stat-label">Team members</p>
+              </div>
+            </article>
+            <article class="stat-card">
+              <span class="material-symbols-outlined">task_alt</span>
+              <div>
+                <p class="stat-value">19</p>
+                <p class="stat-label">Tasks completed</p>
+              </div>
+            </article>
+            <article class="stat-card">
+              <span class="material-symbols-outlined">warning</span>
+              <div>
+                <p class="stat-value">2</p>
+                <p class="stat-label">At-risk items</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Projects</p>
+              <h3>Current Portfolio</h3>
+            </div>
+            <button class="ghost-btn" type="button" data-view="create">
+              <span class="material-symbols-outlined">add</span>
+              Add Project
+            </button>
+          </div>
+
+          <div class="project-grid" id="projectGrid"></div>
+
+          <div class="bottom-grid">
+            <article class="panel" data-panel="roadmap">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Roadmap</p>
+                  <h3>Milestone Timeline</h3>
+                </div>
+                <span class="pill">Q3 2026</span>
+              </div>
+              <div class="timeline">
+                <div class="timeline-item done">
+                  <span></span>
+                  <div>
+                    <strong>Requirements locked</strong>
+                    <p>Scope and acceptance criteria finalized.</p>
+                  </div>
+                </div>
+                <div class="timeline-item current">
+                  <span></span>
+                  <div>
+                    <strong>Implementation sprint</strong>
+                    <p>Core API, UI, and tracking rules in progress.</p>
+                  </div>
+                </div>
+                <div class="timeline-item">
+                  <span></span>
+                  <div>
+                    <strong>Release candidate</strong>
+                    <p>Preparing QA handoff and user validation.</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="panel" data-panel="activity">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Activity</p>
+                  <h3>Recent Updates</h3>
+                </div>
+                <span class="pill pill-muted">Live feed</span>
+              </div>
+              <div class="activity-list" id="activityList"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="createView" data-view-panel="create">
+          <div class="section-head compact">
+            <div>
+              <p class="eyebrow">Create</p>
+              <h3>New Project</h3>
+            </div>
+            <button class="ghost-btn" type="button" data-view="overview">Back to Overview</button>
+          </div>
+
+          <form class="form-layout" id="createForm">
+            <article class="panel form-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Project Identity</p>
+                  <h3>Basic Details</h3>
+                </div>
+                <span class="pill">Required</span>
+              </div>
+              <div class="form-grid two-col">
+                <label>
+                  <span>Project Title</span>
+                  <input type="text" name="title" placeholder="e.g. Smart Inventory Platform" required />
+                </label>
+                <label>
+                  <span>Project Code</span>
+                  <input type="text" name="code" placeholder="PRJ-2026-021" required />
+                </label>
+                <label>
+                  <span>Owner</span>
+                  <input type="text" name="owner" placeholder="Dr. Somchai Rakrian" required />
+                </label>
+                <label>
+                  <span>Department</span>
+                  <input type="text" name="department" placeholder="Computer Science" required />
+                </label>
+                <label class="span-2">
+                  <span>Description</span>
+                  <textarea name="description" rows="4" placeholder="Describe scope, goals, and expected outcome."></textarea>
+                </label>
+              </div>
+            </article>
+
+            <article class="panel form-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Delivery</p>
+                  <h3>Tracking Setup</h3>
+                </div>
+                <span class="pill pill-success">On track</span>
+              </div>
+              <div class="form-grid two-col">
+                <label>
+                  <span>Status</span>
+                  <select name="status">
+                    <option>Planning</option>
+                    <option>In Progress</option>
+                    <option>Review</option>
+                    <option>Completed</option>
+                  </select>
+                </label>
+                <label>
+                  <span>Priority</span>
+                  <select name="priority">
+                    <option>High</option>
+                    <option selected>Medium</option>
+                    <option>Low</option>
+                  </select>
+                </label>
+                <label>
+                  <span>Start Date</span>
+                  <input type="date" name="startDate" />
+                </label>
+                <label>
+                  <span>Due Date</span>
+                  <input type="date" name="dueDate" />
+                </label>
+                <label class="span-2">
+                  <span>Primary Milestone</span>
+                  <input type="text" name="milestone" placeholder="Prototype ready for review" />
+                </label>
+              </div>
+              <div class="form-actions">
+                <button class="secondary-btn" type="reset">Reset</button>
+                <button class="primary-btn" type="submit">
+                  <span class="material-symbols-outlined">save</span>
+                  Save Project
+                </button>
+              </div>
+            </article>
+          </form>
+        </section>
+
+        <section class="view" id="editView" data-view-panel="edit">
+          <div class="section-head compact">
+            <div>
+              <p class="eyebrow">Edit</p>
+              <h3>Update Project</h3>
+            </div>
+            <button class="ghost-btn" type="button" data-view="overview">Back to Overview</button>
+          </div>
+
+          <form class="form-layout" id="editForm">
+            <article class="panel form-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Selected Project</p>
+                  <h3 id="selectedProjectTitle">-</h3>
+                </div>
+                <span class="pill pill-muted" id="selectedProjectCode">-</span>
+              </div>
+              <div class="form-grid two-col">
+                <label>
+                  <span>Project Title</span>
+                  <input type="text" id="editTitle" />
+                </label>
+                <label>
+                  <span>Status</span>
+                  <select id="editStatus">
+                    <option>Planning</option>
+                    <option>In Progress</option>
+                    <option>Review</option>
+                    <option>Completed</option>
+                  </select>
+                </label>
+                <label>
+                  <span>Owner</span>
+                  <input type="text" id="editOwner" />
+                </label>
+                <label>
+                  <span>Progress</span>
+                  <input type="range" id="editProgress" min="0" max="100" />
+                </label>
+                <label class="span-2">
+                  <span>Weekly Summary</span>
+                  <textarea id="editSummary" rows="5"></textarea>
+                </label>
+              </div>
+            </article>
+
+            <article class="panel form-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Milestones</p>
+                  <h3>Delivery Controls</h3>
+                </div>
+                <span class="pill pill-success" id="editProgressLabel">65%</span>
+              </div>
+              <div class="form-grid two-col">
+                <label>
+                  <span>Next Review</span>
+                  <input type="date" id="editReviewDate" />
+                </label>
+                <label>
+                  <span>Priority</span>
+                  <select id="editPriority">
+                    <option>High</option>
+                    <option>Medium</option>
+                    <option>Low</option>
+                  </select>
+                </label>
+                <label class="span-2">
+                  <span>Milestone</span>
+                  <input type="text" id="editMilestone" />
+                </label>
+              </div>
+              <div class="form-actions">
+                <button class="secondary-btn" type="button" data-view="overview">Cancel</button>
+                <button class="primary-btn" type="submit">
+                  <span class="material-symbols-outlined">check</span>
+                  Update Project
+                </button>
+              </div>
+            </article>
+          </form>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <template id="projectCardTemplate">
+    <article class="project-card">
+      <div class="project-head">
+        <div class="project-icon">
+          <span class="material-symbols-outlined"></span>
+        </div>
+        <span class="pill"></span>
+      </div>
+      <div class="project-body">
+        <p class="mono project-code"></p>
+        <h4></h4>
+        <p class="project-owner"></p>
+        <p class="project-summary"></p>
+      </div>
+      <div class="progress-block">
+        <div class="progress-row">
+          <span>Completion</span>
+          <strong class="project-progress"></strong>
+        </div>
+        <div class="meter"><span></span></div>
+      </div>
+      <div class="project-foot">
+        <div>
+          <p class="foot-label">Next Review</p>
+          <strong class="project-review"></strong>
+        </div>
+        <button class="ghost-btn compact-btn" type="button">View Details</button>
+      </div>
+    </article>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
